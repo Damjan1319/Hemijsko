@@ -1,0 +1,14 @@
+# Enable rewrite engine
+RewriteEngine On
+
+# Allow direct access to existing files (like test_access.php, styles.css, etc.)
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [L]
+
+# If the requested file or directory doesn't exist, route to index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php?r=$1 [QSA,L]
+
+# If accessing root, redirect to dashboard
+RewriteRule ^$ index.php?r=dashboard [L]
